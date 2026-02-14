@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prompt2Film</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+    }
+    textarea {
+      width: 90%;
+      height: 120px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 20px;
+      margin-top: 15px;
+      background: orange;
+      border: none;
+      cursor: pointer;
+    }
+    .output {
+      margin-top: 30px;
+      padding: 20px;
+      background: #222;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎬 Prompt2Film</h1>
+<p>Turn Your Script into 30-Second AI Video</p>
+
+<textarea id="script" placeholder="Enter your script here..."></textarea><br>
+
+<button onclick="analyze()">Analyze Script</button>
+
+<div class="output" id="result"></div>
+
+<div style="margin-top:40px;">
+  <h3>Pricing</h3>
+  <p>₹49 per 30-second video</p>
+</div>
+
+<div style="margin-top:30px;">
+  <h3>Contact</h3>
+  <p>Email: prompt2film.ai@gmail.com</p>
+  <p>
+    <a href="https://wa.me/919561137589" style="color:orange;">
+      Contact on WhatsApp
+    </a>
+  </p>
+</div>
+
+<script>
+function analyze() {
+  let script = document.getElementById("script").value;
+
+  if(script.length < 10){
+    alert("Please enter a proper script.");
+    return;
+  }
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").innerHTML = `
+    <h3>AI Analysis Result</h3>
+    <p><b>Characters:</b> Hero, Villain</p>
+    <p><b>Scenes:</b> Intro, Conflict, Ending</p>
+    <button onclick="generate()">Generate Demo Video</button>
+  `;
+}
+
+function generate(){
+  alert("Demo Mode: Video will be generated after payment integration.");
+}
+</script>
+
+</body>
+      </html>
